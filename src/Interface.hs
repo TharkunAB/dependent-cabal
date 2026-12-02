@@ -6,7 +6,7 @@ module Interface (
     inspectInterface,
     exportedNames,
     metadata,
-    Entry (..),
+    Metadata (..),
     infoJSON,
     entryKind,
     requirementFailure,
@@ -67,7 +67,7 @@ exportedNames iface =
             ]
 
 -- The owner of a reexport can differ from the interface where it is visible.
-entries :: ModIface -> [(Name, Entry)]
+entries :: ModIface -> [(Name, Metadata)]
 entries iface = [(name, entry name) | name <- exportedNames iface]
   where
     records = Map.fromList [(name, info) | (_, IfaceId{ifName = name, ifIdTotality = info}) <- mi_decls iface]
@@ -76,11 +76,11 @@ entries iface = [(name, entry name) | name <- exportedNames iface]
         | otherwise = maybe NoId Recorded (Map.lookup name records)
 
 -- | Metadata for a known exported name.
-metadata :: ModIface -> Name -> Entry
+metadata :: ModIface -> Name -> Metadata
 metadata iface name = maybe NoId id (lookup name (entries iface))
 
 -- | The reason a value fails an unconditional totality requirement.
-requirementFailure :: Entry -> Maybe String
+requirementFailure :: Metadata -> Maybe String
 requirementFailure entry = case entry of
     Recorded (TotalityFun (VerdictTotal _)) -> Nothing
     Recorded (TotalityFun (VerdictTotalAssuming _)) -> Just "assumed"
@@ -89,9 +89,9 @@ requirementFailure entry = case entry of
     _ -> Just (entryKind entry)
 
 -- | Whether a verdict belongs to this interface or must be found elsewhere.
-data Entry = External | NoId | Recorded TotalityInfo
+data Metadata = External | NoId | Recorded TotalityInfo
 
-entryKind :: Entry -> String
+entryKind :: Metadata -> String
 entryKind entry = case entry of
     External -> "external"
     NoId -> "no-id-declaration"
@@ -101,7 +101,7 @@ entryKind entry = case entry of
     Recorded (TotalityDefault _ _) -> "default-method"
 
 -- | Report the verdict of a value, dictionary, or default method.
-infoJSON :: Entry -> Value
+infoJSON :: Metadata -> Value
 infoJSON entry = object (("kind" .= entryKind entry) : fields)
   where
     fields = case entry of

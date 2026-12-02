@@ -9,7 +9,7 @@ import Data.Aeson (Value, encode, object, (.=))
 
 import qualified Data.ByteString.Lazy.Char8 as BS
 import Data.Char (isSpace)
-import Data.List (dropWhileEnd, foldl', nub)
+import Data.List (dropWhileEnd, nub)
 import Data.Maybe (catMaybes)
 import qualified GHC
 import GHC.Driver.Env (HscEnv)
@@ -244,9 +244,7 @@ namedExports occurrence = filter ((== occurrence) . occNameString . nameOccName)
 interfacePath :: Module -> FilePath -> Value
 interfacePath mdl path =
     object
-        ( [ "path" .= path
-          , "unit" .= unitIdString (moduleUnitId mdl)
-          , "module" .= moduleNameString (moduleName mdl)
-          ] ::
-            [Pair]
-        )
+        [ "path" .= path
+        , "unit" .= unitIdString (moduleUnitId mdl)
+        , "module" .= moduleNameString (moduleName mdl)
+        ]
