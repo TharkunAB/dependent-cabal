@@ -1,0 +1,6 @@
+packages:
+  src/cabal-install-3.18.2.0.tar.gz
+  src/cabal-install-solver-3.18.1.0.tar.gz
+  src/Cabal-3.18.2.0.tar.gz
+  src/Cabal-syntax-3.18.2.0.tar.gz
+active-repositories: hackage.haskell.org

@@ -1,0 +1,5 @@
+archive	sha256	url
+Cabal-3.18.2.0.tar.gz	0da948608f6bd6b37a1cd35990068ac390e3b192841677413757244cc3ff79ff	https://hackage.haskell.org/package/Cabal-3.18.2.0/Cabal-3.18.2.0.tar.gz
+Cabal-syntax-3.18.2.0.tar.gz	43242be7d1f2409194deb4d5c9517d385c04727da9c1b1f997a4cccf69f1ff2b	https://dh-hackage.tharkun.se/package/Cabal-syntax-3.18.2.0.tar.gz
+cabal-install-3.18.2.0.tar.gz	1d55fea99bf82b2f4a2ae51bd47313167048ba05aac6290a30752d91cd5f7cb8	https://hackage.haskell.org/package/cabal-install-3.18.2.0/cabal-install-3.18.2.0.tar.gz
+cabal-install-solver-3.18.1.0.tar.gz	c6cb1247a8a5ddd65fb340a39a85751ad9caad0811bd3c1add734dfcd0592cc6	https://hackage.haskell.org/package/cabal-install-solver-3.18.1.0/cabal-install-solver-3.18.1.0.tar.gz

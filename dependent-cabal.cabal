@@ -1,0 +1,39 @@
+cabal-version: 3.0
+name: dependent-cabal
+version: 0.1.0.0
+synopsis: Inspect Dependent Haskell interface verdicts through Cabal
+description:
+  Read totality verdicts in compiled version-84 interfaces. Resolve an
+  exported name through the Cabal plan and the defining registration.
+
+category: Development
+maintainer: mpg@mpg.is
+license: BSD-3-Clause
+license-file: LICENSE
+build-type: Simple
+extra-source-files: README.md
+
+source-repository head
+  type: git
+  location: https://github.com/TharkunAB/dependent-cabal.git
+
+executable cabal-dependent
+  main-is: Main.hs
+  hs-source-dirs: src
+  other-modules:
+    Interface
+    Plan
+
+  default-language: Haskell2010
+  ghc-options: -Wall
+  build-depends:
+    aeson >=2.2 && <2.4,
+    base ^>=4.23.0.0,
+    bytestring ^>=0.12.2.0,
+    Cabal-syntax >=3.16 && <3.19,
+    containers ^>=0.8.1,
+    directory ^>=1.3.10.1,
+    filepath ^>=1.5.4.0,
+    ghc ^>=10.1,
+    process ^>=1.6.30.0,
+    text ^>=2.1.3,
